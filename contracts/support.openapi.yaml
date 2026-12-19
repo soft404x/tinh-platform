@@ -1,0 +1,111 @@
+openapi: 3.0.3
+info:
+  title: support service
+  version: 0.1.0
+servers:
+  - url: http://localhost:8001
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service is up
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: UP
+
+  /api/shops/{shopId}/chat:
+    post:
+      summary: Customer asks a question
+      security:
+        - shopKey: []
+      parameters:
+        - name: shopId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChatRequest"
+      responses:
+        "200":
+          description: Answer, or a handoff message if no FAQ matched
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ChatResponse"
+        "400":
+          $ref: "#/components/responses/Error"
+        "401":
+          $ref: "#/components/responses/Error"
+        "404":
+          $ref: "#/components/responses/Error"
+        "503":
+          $ref: "#/components/responses/Error"
+
+components:
+  securitySchemes:
+    shopKey:
+      type: apiKey
+      in: header
+      name: X-Shop-Key
+    adminKey:
+      type: apiKey
+      in: header
+      name: X-Admin-Key
+
+  schemas:
+    ChatRequest:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        chatId:
+          type: string
+          format: uuid
+          description: Omit on the first message of a conversation
+    ChatResponse:
+      type: object
+      required: [chatId, answer, handedOff, score]
+      properties:
+        chatId:
+          type: string
+          format: uuid
+        answer:
+          type: string
+        handedOff:
+          type: boolean
+          description: true when no FAQ matched and a human should reply
+        score:
+          type: number
+          format: float
+          description: Similarity of the best FAQ, 0 to 1
+    ErrorBody:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorBody"
