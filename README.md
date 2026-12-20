@@ -36,22 +36,16 @@ gateway/      Traefik config
 
 ```bash
 cd infra
-# Set these variables in infra/.env before the first start
-# POSTGRES_PASSWORD
-# SUPPORT_DB_PASSWORD
-# CATALOG_DB_PASSWORD
-# ORDERS_DB_PASSWORD
-# AUTH_DB_PASSWORD
 docker compose up -d
 ```
 
 | What        | Address                                                 |
 | ----------- | ------------------------------------------------------- |
-| Postgres | `localhost:5434` |
+| Postgres    | `localhost:5434` (user `postgres`, password `postgres`) |
 | RabbitMQ    | `localhost:5672`                                        |
-| RabbitMQ UI | http://localhost:15672 |
+| RabbitMQ UI | http://localhost:15672 (`guest` / `guest`)              |
 
-Each service owns its database. Use the corresponding database password from `infra/.env`. Initialization runs only on an empty data volume.
+Each service has its own database and user (name, user and password are the same, e.g. `orders` / `orders` / `orders`).
 
 The init SQL only runs on a brand-new volume. To reset all data:
 

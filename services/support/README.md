@@ -37,11 +37,11 @@ Check it: http://localhost:8001/health. Interactive API docs: http://localhost:8
 
 | Variable          | Default                                                       |
 | ----------------- | ------------------------------------------------------------- |
-| `DB_URL` | Local support database URL using `SUPPORT_DB_PASSWORD` from `infra/.env` on port 5434 |
+| `DB_URL`          | `postgresql+psycopg://support:support@localhost:5434/support` |
 | `OLLAMA_URL`      | `http://localhost:11434`                                      |
 | `EMBEDDING_MODEL` | `bge-m3`                                                      |
 | `MATCH_THRESHOLD` | `0.65`                                                        |
-| `ADMIN_KEY` | Set locally |
+| `ADMIN_KEY`       | none (admin routes reject everything if empty)                |
 
 Inside Docker, use `http://host.docker.internal:11434` for `OLLAMA_URL`.
 

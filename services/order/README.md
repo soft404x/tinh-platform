@@ -20,13 +20,13 @@ Check it: http://localhost:8003/actuator/health returns `{"status":"UP"}`.
 
 ## Configuration
 
-Set DB_PASSWORD before starting the service. Other variables have local defaults.
+All values come from environment variables, with local defaults:
 
 | Variable | Default |
 |---|---|
 | `DB_URL` | `jdbc:postgresql://localhost:5434/orders` |
 | `DB_USER` | `orders` |
-| `DB_PASSWORD` | Required, use `ORDERS_DB_PASSWORD` from `infra/.env` |
+| `DB_PASSWORD` | `orders` |
 | `PORT` | `8003` |
 
 ## Planned features
