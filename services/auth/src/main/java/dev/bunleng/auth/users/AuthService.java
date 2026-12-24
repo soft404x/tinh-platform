@@ -2,8 +2,6 @@ package dev.bunleng.auth.users;
 
 import dev.bunleng.auth.authentication.RegisterRequest;
 import dev.bunleng.auth.common.ApiException;
-import dev.bunleng.auth.common.DuplicateUserException;
-import dev.bunleng.auth.common.InvalidPasswordException;
 import dev.bunleng.auth.common.PhoneNumberNormalizer;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -46,7 +44,7 @@ public class AuthService {
 
         User user = new User();
         user.setFullName(request.fullName());
-        user.changePhone(request.phone());
+        user.changePhone(phone);
         user.setEmail(request.email());
         user.setPasswordHash(passwordEncoder.encode(request.password()));
 
