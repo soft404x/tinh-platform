@@ -1,9 +1,11 @@
 package dev.bunleng.auth.users;
 
 import dev.bunleng.auth.authentication.RegisterRequest;
+import dev.bunleng.auth.common.ApiException;
 import dev.bunleng.auth.common.DuplicateUserException;
 import dev.bunleng.auth.common.InvalidPasswordException;
 import dev.bunleng.auth.common.PhoneNumberNormalizer;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,13 +37,11 @@ public class AuthService {
                 && userRepository.existsByEmail(request.email());
 
         if (phoneTaken || emailTaken) {
-            throw new DuplicateUserException(
-                    "Unable to register with these details"
-            );
+            throw new ApiException(HttpStatus.CONFLICT, "Unable to register with these details");
         }
 
         if (request.password().getBytes(StandardCharsets.UTF_8).length > 72) {
-            throw new InvalidPasswordException("Password is too long");
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Password is too long");
         }
 
         User user = new User();
