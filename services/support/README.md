@@ -2,7 +2,7 @@
 
 Customer-support bot for shop owners. A website or app widget sends a customer question, and the service answers from the shop's own FAQs using local embeddings. It is free to run and never calls a paid API.
 
-Python 3.12, FastAPI, SQLAlchemy, Postgres with pgvector, Ollama (`bge-m3`).
+Python 3.15, FastAPI, SQLAlchemy, Postgres with pgvector, Ollama (`bge-m3`).
 
 ## Status
 
@@ -44,6 +44,10 @@ Check it: http://localhost:8001/health. Interactive API docs: http://localhost:8
 | `ADMIN_KEY`       | none (admin routes reject everything if empty)                |
 
 Inside Docker, use `http://host.docker.internal:11434` for `OLLAMA_URL`.
+
+## Planned: tinh AI
+
+The same chat will also search products ("earbuds under $50") and answer order status questions. See [the architecture](../../docs/architecture.md#tinh-ai-chatbot).
 
 ## Planned endpoints
 
